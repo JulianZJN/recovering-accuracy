@@ -361,7 +361,7 @@ Score & error & when to stop & which candidate & total \\
     write("tab_app_cifar.tex", rf"""
 \begin{{tabular}}{{@{{}}lcccccccc@{{}}}}
 \toprule
-Training & & & Early raw & Final & \multicolumn{{4}}{{c}}{{Excess test error over the final checkpoint}} \\
+Training & & & Early raw & Final inverse & \multicolumn{{4}}{{c}}{{Excess test error over the final checkpoint}} \\
 \cmidrule(l){{6-9}}
 examples & Passes & Updates & stops & temperature $\beta^*$ & raw log-loss & cal.\ log-loss & raw Brier & val.\ error \\
 \midrule
