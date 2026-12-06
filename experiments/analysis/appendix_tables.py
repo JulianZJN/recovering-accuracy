@@ -445,7 +445,7 @@ Task & raw log-loss & raw log-loss & cal.\ log-loss & raw Brier & val.\ error & 
 \toprule
 & \multicolumn{{4}}{{c}}{{Weight decay}} \\
 \cmidrule(l){{2-5}}
-Task and recipe & $0$ & $0.05$ & $0.1$ & $0.3$ \\
+Task and recipe & $0$ & default & $0.1$ & $0.3$ \\
 \midrule
 {chr(10).join(wrow)}
 \bottomrule

@@ -68,7 +68,7 @@ python examples/digits.py outputs/digits
 recovering-accuracy select outputs/digits/manifest.json
 ```
 
-The example runs a small successive-halving search over linear classifiers on the digits data bundled with scikit-learn, saves the validation logits of every checkpoint and shows which checkpoint each rule returns from the same archive. It needs no download. It shows the workflow only; the experiments of the paper fine-tune pretrained models.
+The example runs a small successive-halving search over linear classifiers on the digits data bundled with scikit-learn, saves the validation logits of every checkpoint and shows which checkpoint each rule returns from the same archive. It needs no download. It shows the workflow only. On a problem this small the rules can all agree; they part ways when fine-tuning inflates the confidence of the models, as studied in the paper.
 
 ## Reproduce the paper
 
