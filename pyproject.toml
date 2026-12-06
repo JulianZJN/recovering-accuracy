@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recovering-accuracy"
+version = "0.1.0"
+description = "Re-select a classifier from the validation predictions of a completed search"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+
+[project.optional-dependencies]
+smac = ["smac==2.4.1", "ConfigSpace==1.2.2"]
+optuna = ["optuna==4.6.0"]
+hf = ["torch", "transformers"]
+examples = ["scikit-learn"]
+analysis = ["matplotlib", "pandas"]
+
+[project.scripts]
+recovering-accuracy = "recovering_accuracy.cli:main"
+
+[tool.setuptools]
+packages = ["recovering_accuracy"]
