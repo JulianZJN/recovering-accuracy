@@ -238,6 +238,18 @@ K["l_budgets"] = lb
 f2d = {}
 for rk in ["raw_NLL", "cal_NLL", "val_error", "cal_Brier"]:
     per_t = [np.mean([vr(b, "raw_NLL", rk) - vr(b, "raw_NLL", rk, "final_only") for k, b in paired.items() if k[0] == t])
+             for t in sorted({k[0] for k in paired})]
+    f2d["v_" + rk] = float(np.mean(per_t))
+for rk in ["raw_nll", "cal_nll", "val_err_pp", "cal_brier"]:
+    per_t = [np.mean([le(b, "raw_nll", rk) - le(b, "raw_nll", rk, "cap_only") for k, b in blocks.items() if k[2] == t])
+             for t in sorted({k[2] for k in blocks})]
+    f2d["l_" + rk] = float(np.mean(per_t))
+K["fig2d_all_minus_final"] = f2d
+
+# Figure 2(d): all rungs minus final rung, mean over tasks of per-task means
+f2d = {}
+for rk in ["raw_NLL", "cal_NLL", "val_error", "cal_Brier"]:
+    per_t = [np.mean([vr(b, "raw_NLL", rk) - vr(b, "raw_NLL", rk, "final_only") for k, b in paired.items() if k[0] == t])
              for t in ("dermamnist", "dtd", "eurosat")]
     f2d["v_" + rk] = float(np.mean(per_t))
 for rk in ["raw_nll", "cal_nll", "val_err_pp", "cal_brier"]:
@@ -508,6 +520,13 @@ SEARCH_MACROS["ReplayExact"] = f"{sum(r['delta_test_error_pp'] == 0 for r in rr)
 bud = [r["pick"]["budget"] for r in rr]
 SEARCH_MACROS["ReplayUpdLo"], SEARCH_MACROS["ReplayUpdHi"] = f"{min(bud)}", f"{max(bud)}"
 SEARCH_MACROS["ReplayPctLo"], SEARCH_MACROS["ReplayPctHi"] = f"{100 * min(bud) / 9984:.1f}", f"{100 * max(bud) / 9984:.1f}"
+# mean updates to retrain the 18 selected checkpoints, and their share of a 9,984-update search
+SEARCH_MACROS["ReplayUpdMean"], SEARCH_MACROS["ReplayUpdPct"] = f"{np.mean(bud):.0f}", f"{100 * np.mean(bud) / 9984:.1f}"
+# keeping all evaluated rungs instead of the final rung (Figure 2(d))
+SEARCH_MACROS["KeepVMax"] = f"{max(abs(f2d['v_val_error']), abs(f2d['v_cal_Brier'])):.2f}"
+SEARCH_MACROS["KeepVRaw"], SEARCH_MACROS["KeepVCalNll"] = f"{f2d['v_raw_NLL']:.2f}", f"{f2d['v_cal_NLL']:.2f}"
+assert f2d["l_raw_nll"] < 0 and f2d["l_cal_brier"] < 0 and f2d["l_val_err_pp"] > 0
+SEARCH_MACROS["KeepLRaw"], SEARCH_MACROS["KeepLCalB"] = f"{-f2d['l_raw_nll']:.2f}", f"{-f2d['l_cal_brier']:.2f}"
 SEARCH_MACROS["ReplayMaxMin"] = f"{max(r['wall_s'] for r in rr) / 60:.0f}"
 vmb = float(np.mean([r['archive_storage']['val']['gzip_bytes'] for r in rr])) / 1e6
 SEARCH_MACROS["ValPredMB"], SEARCH_MACROS["ValPredMBr"] = f"{vmb:.2f}", f"{vmb:.0f}"

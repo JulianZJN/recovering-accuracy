@@ -565,7 +565,7 @@ def make_fig3():
     tail_summary = load_json(POOL_ANALYSES / "aligned_tail.json")
     search_tail = load_json(EXP_DIR / "vision_tail_comparison.json")
 
-    fig = plt.figure(figsize=(FULL, 2.54))
+    fig = plt.figure(figsize=(FULL, 2.38))
     bot, top = 0.205, 0.85
     axa = fig.add_axes([0.092, bot, 0.168, top - bot])
     axb = fig.add_axes([0.325, bot, 0.175, top - bot])
