@@ -1,7 +1,20 @@
 cff-version: 1.2.0
-message: "Please cite the paper and software when using this repository."
+message: "If you use this code in your research, please cite the paper."
 title: "Recovering Accuracy"
 type: software
+license: MIT
+repository-code: "https://github.com/JulianZJN/recovering-accuracy"
 authors:
   - family-names: Zhu
     given-names: Junning
+  - family-names: Guo
+    given-names: Jianxiong
+preferred-citation:
+  type: article
+  title: "Recovering Accuracy from Completed Fine-Tuning Searches"
+  authors:
+    - family-names: Zhu
+      given-names: Junning
+    - family-names: Guo
+      given-names: Jianxiong
+  year: 2026
